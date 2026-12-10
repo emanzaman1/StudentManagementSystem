@@ -44,7 +44,7 @@ def driver():
 def test_homepage_loads(driver):
     driver.get(APP_URL)
 
-    assert "Student Management System" in driver.title
+    assert "Wrong Application Title" in driver.title
     assert "Add New Student" in driver.page_source
 
 
