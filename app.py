@@ -1,10 +1,12 @@
 
+
 import os
 import time
 from flask import Flask, render_template, request, redirect, url_for
 import mysql.connector
 
 app = Flask(__name__)
+
 
 def get_connection():
     for attempt in range(30):
@@ -20,6 +22,7 @@ def get_connection():
                 raise
             time.sleep(2)
 
+
 def initialize_database():
     connection = get_connection()
     cursor = connection.cursor()
@@ -33,6 +36,7 @@ def initialize_database():
     connection.commit()
     cursor.close()
     connection.close()
+
 
 @app.route("/", methods=["GET", "POST"])
 def home():
@@ -60,9 +64,11 @@ def home():
 
     return render_template("index.html", students=students)
 
+
 @app.route("/health")
 def health():
     return "Application is running", 200
+
 
 if __name__ == "__main__":
     initialize_database()
